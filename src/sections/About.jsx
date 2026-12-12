@@ -4,10 +4,10 @@ import { profile, stats, aboutIntro, expertiseAreas, education } from '../data/r
 import { useNavigation } from '../context/NavigationContext'
 
 const CORE_PROFICIENCY = [
-  { label: 'Frontend & Motion', pct: 95, color: 'from-vice-pink to-vice-orange' },
+  { label: 'Frontend (React / Next.js)', pct: 95, color: 'from-vice-pink to-vice-orange' },
   { label: 'Backend & REST APIs', pct: 92, color: 'from-vice-cyan to-vice-teal' },
-  { label: 'Docker & VPS Hosting', pct: 88, color: 'from-vice-orange to-vice-gold' },
-  { label: 'UI Architecture', pct: 94, color: 'from-vice-pink to-vice-cyan' },
+  { label: 'Mobile (Flutter Apps)', pct: 86, color: 'from-vice-pink to-vice-cyan' },
+  { label: 'Cloud & DevOps (AWS / Docker)', pct: 90, color: 'from-vice-orange to-vice-gold' },
 ]
 
 const TABS = [

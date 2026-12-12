@@ -3,36 +3,42 @@ import { experience, projects, techStack } from '../data/resume'
 import { useNavigation } from '../context/NavigationContext'
 
 const CATEGORY_MAP = {
-  React: 'Frontend',
+  'React.js': 'Frontend',
   'Next.js': 'Frontend',
   JavaScript: 'Frontend',
+  TypeScript: 'Frontend',
   'Tailwind CSS': 'Frontend',
   'Framer Motion': 'Frontend',
   'Node.js': 'Backend',
-  Express: 'Backend',
+  'Express.js': 'Backend',
   MongoDB: 'Backend',
-  'REST APIs': 'Backend',
+  Flutter: 'Mobile',
   Docker: 'DevOps',
+  'AWS EC2 / ECR': 'DevOps',
+  'GitHub Actions': 'DevOps',
+  Postman: 'DevOps',
   Git: 'DevOps',
-  'VPS / Traefik': 'DevOps',
 }
 
 const MATCH_TERMS = {
-  React: ['react', 'react.js'],
+  'React.js': ['react', 'react.js'],
   'Next.js': ['next.js', 'nextjs'],
   JavaScript: ['react', 'node', 'next'],
-  'Node.js': ['node.js', 'nodejs'],
-  Express: ['express', 'express.js'],
-  MongoDB: ['mongodb'],
+  TypeScript: ['react', 'next.js'],
   'Tailwind CSS': ['react', 'next.js'],
-  Docker: ['docker'],
-  Git: ['react', 'node.js'],
   'Framer Motion': ['react'],
-  'REST APIs': ['api', 'apis', 'express', 'node.js'],
-  'VPS / Traefik': ['server', 'vps', 'traefik', 'aws', 'deployment'],
+  'Node.js': ['node.js', 'nodejs'],
+  'Express.js': ['express', 'express.js'],
+  MongoDB: ['mongodb'],
+  Flutter: ['flutter', 'android', 'ios'],
+  Docker: ['docker'],
+  'AWS EC2 / ECR': ['aws'],
+  'GitHub Actions': ['docker', 'aws', 'deployment'],
+  Postman: ['api', 'apis', 'rest'],
+  Git: ['react', 'node.js'],
 }
 
-const CATEGORIES = ['All', 'Frontend', 'Backend', 'DevOps']
+const CATEGORIES = ['All', 'Frontend', 'Backend', 'Mobile', 'DevOps']
 
 function iconUrl(slug, colorHex) {
   return `https://cdn.simpleicons.org/${slug}/${colorHex}`

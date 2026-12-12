@@ -21,7 +21,7 @@ export const NAV_VIEWS = [
     id: 'experience',
     label: 'Experience',
     tagline: 'Career Timeline',
-    summary: '3 production roles across InsureTech Skills, Paradise Yatra, and Delonix Travels.',
+    summary: '4 roles across International Client (UK), InsureTech Skills, Paradise Yatra, and Delonix Travels.',
     coords: { x: 52, y: 50 },
     district: 'Midtown Bay',
   },
@@ -29,7 +29,7 @@ export const NAV_VIEWS = [
     id: 'stack',
     label: 'Stack',
     tagline: 'Interactive Tech Matrix',
-    summary: 'Explore 12 core technologies and see which projects and roles use each tool.',
+    summary: 'Explore 15 core technologies across web, mobile, and cloud with project cross-links.',
     coords: { x: 64, y: 28 },
     district: 'Tech District',
   },
@@ -81,7 +81,7 @@ export function NavigationProvider({ children }) {
 
   const [selectedProjectTitle, setSelectedProjectTitle] = useState(null)
   const [selectedExperienceCompany, setSelectedExperienceCompany] = useState(null)
-  const [selectedTechName, setSelectedTechName] = useState('React')
+  const [selectedTechName, setSelectedTechName] = useState('React.js')
 
   const [ambientOn, setAmbientOn] = useState(false)
   const [stationIdx, setStationIdx] = useState(0)

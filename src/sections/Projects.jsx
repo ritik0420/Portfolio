@@ -30,6 +30,7 @@ const ACCENT_MAP = {
 const RELATED_COMPANY = {
   'Paradise Yatra': 'Paradise Yatra',
   'InsureTech Skills': 'InsureTech Skills',
+  "My Child's Planner": 'International Client (UK)',
   TripBazaar: 'Delonix Travels',
 }
 

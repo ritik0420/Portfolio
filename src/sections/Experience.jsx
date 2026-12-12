@@ -4,6 +4,7 @@ import { experience } from '../data/resume'
 import { useNavigation } from '../context/NavigationContext'
 
 const RELATED_PROJECT_MAP = {
+  'International Client (UK)': "My Child's Planner",
   'InsureTech Skills': 'InsureTech Skills',
   'Paradise Yatra': 'Paradise Yatra',
   'Delonix Travels': 'TripBazaar',

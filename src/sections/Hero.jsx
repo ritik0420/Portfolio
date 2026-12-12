@@ -33,7 +33,7 @@ export default function Hero() {
       id: 'experience',
       kicker: '02 // CAREER',
       title: 'Experience',
-      meta: `${experience.length} Roles · Full Stack & MERN`,
+      meta: `${experience.length} Roles · Web, Mobile & MERN`,
       accent: 'hover:border-vice-cyan/60 hover:shadow-glow-cyan',
       kickerColor: 'text-vice-cyan',
     },
