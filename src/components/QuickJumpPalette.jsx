@@ -112,17 +112,17 @@ export default function QuickJumpPalette() {
           initial={reduceMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-start justify-center bg-vice-night/85 px-4 pt-20 backdrop-blur-xl sm:pt-28"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-vice-night/90 px-4 pt-20 sm:pt-28"
           onClick={() => setQuickJumpOpen(false)}
           role="dialog"
           aria-modal="true"
           aria-label="Quick Jump Palette"
         >
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: -12, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.98 }}
-            transition={{ duration: 0.2 }}
+            initial={reduceMotion ? false : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
             className="vice-glass-strong vice-ring-cyan w-full max-w-2xl overflow-hidden rounded-2xl"
           >

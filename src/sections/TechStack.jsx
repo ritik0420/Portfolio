@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
 import { experience, projects, techStack } from '../data/resume'
 import { useNavigation } from '../context/NavigationContext'
 
@@ -69,7 +68,6 @@ function TechIcon({ item, isCyan, sizeClass = 'h-6 w-6' }) {
 }
 
 export default function TechStack() {
-  const reduceMotion = useReducedMotion()
   const { selectedTechName, setSelectedTechName, navigateTo } = useNavigation()
   const [activeCategory, setActiveCategory] = useState('All')
 
@@ -132,38 +130,34 @@ export default function TechStack() {
       {/* Interactive Matrix + Cross-Linked Inspector */}
       <div className="mt-7 grid min-w-0 gap-6 lg:grid-cols-12">
         {/* Left: Selectable Tech Grid */}
-        <motion.div
-          layout={!reduceMotion}
-          className="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:col-span-7"
-        >
+        <div className="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:col-span-7">
           {filteredItems.map((item, idx) => {
             const cat = CATEGORY_MAP[item.name] || 'Core'
             const isCyan = idx % 2 === 1
             const isSelected = activeTech.name === item.name
 
             return (
-              <motion.button
+              <button
                 type="button"
-                layout={!reduceMotion}
                 key={item.name}
                 onClick={() => setSelectedTechName(item.name)}
-                className={`group flex flex-col items-center justify-center rounded-2xl border p-4 text-center backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 ${
+                className={`group flex flex-col items-center justify-center rounded-2xl border p-4 text-center transition-all duration-200 hover:-translate-y-0.5 ${
                   isSelected
                     ? 'border-vice-pink bg-vice-plum/95 shadow-glow-sm ring-1 ring-vice-pink/60'
                     : isCyan
-                      ? 'border-white/10 bg-vice-plum/60 hover:border-vice-cyan/60'
-                      : 'border-white/10 bg-vice-plum/60 hover:border-vice-pink/60'
+                      ? 'border-white/10 bg-vice-plum/75 hover:border-vice-cyan/60'
+                      : 'border-white/10 bg-vice-plum/75 hover:border-vice-pink/60'
                 }`}
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-vice-night/80">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-vice-night/85">
                   <TechIcon item={item} isCyan={isCyan} />
                 </div>
                 <p className="mt-2.5 text-sm font-bold text-vice-cream">{item.name}</p>
                 <p className="mt-0.5 font-mono text-[10px] uppercase tracking-widest text-vice-mist/60">{cat}</p>
-              </motion.button>
+              </button>
             )
           })}
-        </motion.div>
+        </div>
 
         {/* Right: Technology Cross-Link Inspector */}
         <div className="vice-glass-strong vice-ring-cyan flex min-w-0 flex-col justify-between rounded-3xl p-5 sm:p-7 lg:col-span-5">

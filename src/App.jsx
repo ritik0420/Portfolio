@@ -37,11 +37,11 @@ function SpatialViewport() {
           <AnimatePresence mode="wait">
             <motion.div
               key={activeView}
-              initial={reduceMotion ? false : { opacity: 0, scale: 0.985, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={reduceMotion ? undefined : { opacity: 0, scale: 1.01, y: -10 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full min-w-0"
+              initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full min-w-0 will-change-transform"
             >
               <ActiveComponent />
             </motion.div>

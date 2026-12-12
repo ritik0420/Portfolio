@@ -1,69 +1,77 @@
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { NAV_VIEWS, useNavigation } from '../context/NavigationContext'
 import PalmSilhouette from './PalmSilhouette'
 
 export default function ViceWorldStage() {
   const reduceMotion = useReducedMotion()
   const { activeView } = useNavigation()
+  const [finePointer, setFinePointer] = useState(false)
 
   const activeIdx = Math.max(0, NAV_VIEWS.findIndex((v) => v.id === activeView))
 
-  // Subtle pointer parallax across the entire Vice horizon
   const pointerX = useMotionValue(0)
   const pointerY = useMotionValue(0)
-  const smoothX = useSpring(pointerX, { stiffness: 70, damping: 24 })
-  const smoothY = useSpring(pointerY, { stiffness: 70, damping: 24 })
+  const smoothX = useSpring(pointerX, { stiffness: 60, damping: 24, mass: 0.6 })
+  const smoothY = useSpring(pointerY, { stiffness: 60, damping: 24, mass: 0.6 })
 
-  const sunShiftX = useTransform(smoothX, [-0.5, 0.5], [-18, 18])
-  const sunShiftY = useTransform(smoothY, [-0.5, 0.5], [-10, 10])
-  const skylineShiftX = useTransform(smoothX, [-0.5, 0.5], [-28, 28])
-  const palmLeftShiftX = useTransform(smoothX, [-0.5, 0.5], [-42, 42])
-  const palmRightShiftX = useTransform(smoothX, [-0.5, 0.5], [-36, 36])
+  const sunShiftX = useTransform(smoothX, [-0.5, 0.5], [-14, 14])
+  const sunShiftY = useTransform(smoothY, [-0.5, 0.5], [-8, 8])
+  const skylineShiftX = useTransform(smoothX, [-0.5, 0.5], [-20, 20])
+  const palmShiftX = useTransform(smoothX, [-0.5, 0.5], [-28, 28])
 
   useEffect(() => {
-    if (reduceMotion) return
+    if (reduceMotion || typeof window === 'undefined') return
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)')
+    const sync = () => setFinePointer(mq.matches)
+    sync()
+    mq.addEventListener?.('change', sync)
+    return () => mq.removeEventListener?.('change', sync)
+  }, [reduceMotion])
+
+  useEffect(() => {
+    if (!finePointer || reduceMotion) return
     const onMove = (e) => {
       pointerX.set(e.clientX / window.innerWidth - 0.5)
       pointerY.set(e.clientY / window.innerHeight - 0.5)
     }
     window.addEventListener('pointermove', onMove, { passive: true })
     return () => window.removeEventListener('pointermove', onMove)
-  }, [pointerX, pointerY, reduceMotion])
+  }, [finePointer, pointerX, pointerY, reduceMotion])
 
-  // Subtle camera pan across skyline as user explores different views
-  const cameraPanPercent = -(activeIdx - 2.5) * 2.4
+  const cameraPanPercent = -(activeIdx - 2.5) * 1.8
+  const enableParallax = finePointer && !reduceMotion
 
   return (
     <>
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-vice-night" aria-hidden="true">
         {/* Sunset Sky Wash */}
         <div className="absolute inset-0 bg-gradient-to-b from-[#080312] via-[#260942] via-52% to-[#07030e]" />
-        <div className="absolute inset-x-0 top-[8%] h-[70%] bg-[radial-gradient(ellipse_78%_55%_at_50%_55%,rgba(255,59,154,0.22),rgba(255,120,71,0.14)_45%,transparent_75%)]" />
+        <div className="absolute inset-x-0 top-[6%] h-[72%] bg-[radial-gradient(ellipse_78%_55%_at_50%_55%,rgba(255,59,154,0.22),rgba(255,120,71,0.14)_45%,transparent_75%)]" />
 
-        {/* Panning Horizon Container */}
+        {/* Panning Horizon Container (GPU transform only) */}
         <motion.div
           animate={reduceMotion ? undefined : { x: `${cameraPanPercent}%` }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0"
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-0 will-change-transform"
         >
-          {/* Retro Vice Sun */}
+          {/* Retro Vice Sun (radial glow replaces heavy CSS blur filter) */}
           <motion.div
-            style={reduceMotion ? undefined : { x: sunShiftX, y: sunShiftY }}
-            className="absolute left-1/2 top-[13%] -translate-x-1/2"
+            style={enableParallax ? { x: sunShiftX, y: sunShiftY } : undefined}
+            className="absolute left-1/2 top-[13%] -translate-x-1/2 will-change-transform"
           >
-            <div className="relative h-64 w-64 rounded-full bg-gradient-to-b from-vice-gold via-vice-orange to-vice-pink opacity-30 blur-[1px] sm:h-80 sm:w-80 md:h-[26rem] md:w-[26rem]">
+            <div className="pointer-events-none absolute -inset-24 rounded-full bg-[radial-gradient(circle,rgba(255,59,154,0.28)_0%,rgba(255,120,71,0.12)_45%,transparent_72%)]" />
+            <div className="relative h-64 w-64 rounded-full bg-gradient-to-b from-vice-gold via-vice-orange to-vice-pink opacity-35 sm:h-80 sm:w-80 md:h-[26rem] md:w-[26rem]">
               <div className="absolute inset-x-0 bottom-[12%] h-2 bg-vice-plum/60" />
               <div className="absolute inset-x-0 bottom-[21%] h-1.5 bg-vice-plum/45" />
               <div className="absolute inset-x-0 bottom-[29%] h-1 bg-vice-plum/30" />
             </div>
-            <div className="absolute -inset-16 rounded-full bg-vice-pink/15 blur-[100px]" />
           </motion.div>
 
           {/* Distant Art Deco Skyline */}
           <motion.div
-            style={reduceMotion ? undefined : { x: skylineShiftX }}
-            className="absolute inset-x-[-6%] bottom-0 opacity-45"
+            style={enableParallax ? { x: skylineShiftX } : undefined}
+            className="absolute inset-x-[-6%] bottom-0 opacity-45 will-change-transform"
           >
             <svg
               viewBox="0 0 1440 260"
@@ -87,44 +95,32 @@ export default function ViceWorldStage() {
             </svg>
           </motion.div>
 
-          {/* Parallax Palm Silhouettes */}
+          {/* Parallax Palm Silhouettes (no drop-shadow filter on animated SVGs) */}
           <motion.div
-            style={reduceMotion ? undefined : { x: palmLeftShiftX }}
-            className="absolute -bottom-10 -left-16 w-60 text-[#06020d] opacity-90 sm:w-72 md:-left-8 md:w-[23rem]"
+            style={enableParallax ? { x: palmShiftX } : undefined}
+            className="absolute -bottom-10 -left-16 w-60 text-[#06020d] opacity-90 will-change-transform sm:w-72 md:-left-8 md:w-[23rem]"
           >
-            <PalmSilhouette className="palm-sway-left h-auto w-full drop-shadow-[0_0_24px_rgba(255,59,154,0.18)]" />
+            <PalmSilhouette className="palm-sway-left h-auto w-full" />
           </motion.div>
 
           <motion.div
-            style={reduceMotion ? undefined : { x: palmRightShiftX }}
-            className="absolute -bottom-10 -right-16 w-60 text-[#06020d] opacity-90 sm:w-72 md:-right-8 md:w-[23rem]"
+            style={enableParallax ? { x: palmShiftX } : undefined}
+            className="absolute -bottom-10 -right-16 w-60 text-[#06020d] opacity-90 will-change-transform sm:w-72 md:-right-8 md:w-[23rem]"
           >
-            <PalmSilhouette flip className="palm-sway-right h-auto w-full drop-shadow-[0_0_24px_rgba(45,245,255,0.16)]" />
+            <PalmSilhouette flip className="palm-sway-right h-auto w-full" />
           </motion.div>
         </motion.div>
-
-        {/* Subtle Ambient Floor Grid Perspective */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-40 opacity-[0.07]"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, #2df5ff 1px, transparent 1px), linear-gradient(to bottom, #ff3b9a 1px, transparent 1px)',
-            backgroundSize: '48px 28px',
-            maskImage: 'linear-gradient(to top, black 10%, transparent 100%)',
-            WebkitMaskImage: 'linear-gradient(to top, black 10%, transparent 100%)',
-          }}
-        />
       </div>
 
-      {/* 35mm Cinema Film Grain */}
+      {/* Lightweight static 35mm Cinema Film Grain */}
       <div
-        className="vice-film-grain pointer-events-none fixed inset-0 z-[60] opacity-[0.04] mix-blend-overlay"
+        className="vice-film-grain pointer-events-none fixed inset-0 z-[60] opacity-[0.03]"
         aria-hidden="true"
       />
 
       {/* Widescreen Vignette */}
       <div
-        className="pointer-events-none fixed inset-0 z-[55] bg-[radial-gradient(circle_at_center,transparent_58%,rgba(4,1,10,0.65)_100%)]"
+        className="pointer-events-none fixed inset-0 z-[55] bg-[radial-gradient(circle_at_center,transparent_60%,rgba(4,1,10,0.62)_100%)]"
         aria-hidden="true"
       />
     </>

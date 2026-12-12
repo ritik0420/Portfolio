@@ -10,7 +10,7 @@ function SocialLink({ href, label, children }) {
       target="_blank"
       rel="noreferrer"
       aria-label={label}
-      className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-vice-plum/65 text-vice-mist backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-vice-cyan/60 hover:bg-vice-cyan/10 hover:text-vice-cyan hover:shadow-glow-cyan"
+      className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-vice-plum/85 text-vice-mist transition duration-200 hover:-translate-y-0.5 hover:border-vice-cyan/60 hover:bg-vice-cyan/10 hover:text-vice-cyan"
     >
       {children}
     </a>
@@ -60,13 +60,13 @@ export default function Hero() {
       <div className="grid min-w-0 gap-7 lg:grid-cols-12 lg:items-center lg:gap-10">
         {/* Left: Poster Typography & Non-Linear Entry Controls */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           className="min-w-0 lg:col-span-7"
         >
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-vice-pink/35 bg-vice-plum/80 px-3.5 py-1.5 backdrop-blur-md shadow-glow-sm">
-            <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-vice-cyan shadow-[0_0_8px_#2df5ff]" />
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-vice-pink/35 bg-vice-plum/85 px-3.5 py-1.5 shadow-glow-sm">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-vice-cyan shadow-[0_0_8px_#2df5ff]" />
             <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-vice-cream sm:text-[11px]">
               {profile.heroTag}
             </span>
@@ -74,15 +74,16 @@ export default function Hero() {
 
           <h1 className="font-display text-[3.1rem] uppercase leading-[0.9] tracking-[0.03em] text-vice-cream sm:text-[4.6rem] xl:text-[5.5rem]">
             <span className="flex flex-wrap items-baseline gap-x-3">
-              <span className="drop-shadow-[0_6px_28px_rgba(8,4,16,0.9)]">RITIK</span>
+              <span>RITIK</span>
               <span
-                className="font-script text-xl normal-case tracking-normal text-vice-cyan drop-shadow-[0_0_16px_rgba(45,245,255,0.85)] sm:text-2xl lg:text-3xl"
+                className="font-script text-xl normal-case tracking-normal text-vice-cyan sm:text-2xl lg:text-3xl"
+                style={{ textShadow: '0 0 16px rgba(45, 245, 255, 0.6)' }}
                 aria-hidden="true"
               >
                 Full Stack
               </span>
             </span>
-            <span className="block vice-sunset-text drop-shadow-[0_0_32px_rgba(255,59,154,0.4)]">
+            <span className="block vice-sunset-text">
               KAINTURA
             </span>
           </h1>

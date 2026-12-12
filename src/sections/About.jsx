@@ -67,7 +67,7 @@ export default function About() {
 
           <div className="relative mx-auto my-5 w-44 sm:w-48">
             <div
-              className="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr from-vice-pink/40 via-vice-orange/25 to-vice-cyan/40 blur-2xl"
+              className="pointer-events-none absolute -inset-5 rounded-3xl bg-[radial-gradient(circle,rgba(255,59,154,0.32),rgba(45,245,255,0.16)_52%,transparent_75%)]"
               aria-hidden="true"
             />
             <div className="relative overflow-hidden rounded-2xl border-2 border-vice-pink/40 bg-vice-indigo p-1 shadow-glow">
@@ -81,7 +81,10 @@ export default function About() {
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-vice-night/80 via-transparent to-vice-pink/15" />
                 <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between">
-                  <span className="font-script text-base text-vice-cyan drop-shadow-[0_0_10px_rgba(45,245,255,0.9)]">
+                  <span
+                    className="font-script text-base text-vice-cyan"
+                    style={{ textShadow: '0 0 10px rgba(45, 245, 255, 0.75)' }}
+                  >
                     {profile.name}
                   </span>
                 </div>

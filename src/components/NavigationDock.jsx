@@ -16,7 +16,7 @@ export default function NavigationDock() {
   return (
     <nav
       aria-label="Portfolio sections"
-      className="relative z-40 shrink-0 border-t border-vice-pink/20 bg-vice-night/85 px-2 py-2 backdrop-blur-2xl sm:px-4 sm:py-2.5"
+      className="relative z-40 shrink-0 border-t border-vice-pink/20 bg-vice-night/95 px-2 py-2 backdrop-blur-md sm:px-4 sm:py-2.5"
     >
       <div className="mx-auto grid max-w-4xl grid-cols-6 gap-1 sm:flex sm:items-center sm:justify-center sm:gap-2">
         {NAV_VIEWS.map((item, idx) => {
@@ -35,7 +35,7 @@ export default function NavigationDock() {
               {isActive && (
                 <motion.span
                   layoutId="dock-active-bg"
-                  transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                   className="absolute inset-0 rounded-xl bg-gradient-to-r from-vice-pink via-vice-orange to-vice-gold shadow-glow-sm"
                 />
               )}

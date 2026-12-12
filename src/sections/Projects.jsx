@@ -7,22 +7,22 @@ import PalmSilhouette from '../components/PalmSilhouette'
 const ACCENT_MAP = {
   pink: {
     grad: 'from-[#28093d] via-[#5e1257] to-[#ff3b9a]/40',
-    orb: 'bg-vice-pink/35',
+    orb: 'bg-[radial-gradient(circle,rgba(255,59,154,0.38),transparent_70%)]',
     badge: 'border-vice-pink/50 bg-vice-pink/15 text-vice-pink',
   },
   cyan: {
     grad: 'from-[#07162e] via-[#0e2d4f] to-[#2df5ff]/30',
-    orb: 'bg-vice-cyan/30',
+    orb: 'bg-[radial-gradient(circle,rgba(45,245,255,0.32),transparent_70%)]',
     badge: 'border-vice-cyan/50 bg-vice-cyan/15 text-vice-cyan',
   },
   orange: {
     grad: 'from-[#290b28] via-[#6b1e39] to-[#ff7847]/35',
-    orb: 'bg-vice-orange/35',
+    orb: 'bg-[radial-gradient(circle,rgba(255,120,71,0.38),transparent_70%)]',
     badge: 'border-vice-orange/50 bg-vice-orange/15 text-vice-gold',
   },
   gold: {
     grad: 'from-[#1a0b33] via-[#4a1848] to-[#ffbe55]/30',
-    orb: 'bg-vice-gold/30',
+    orb: 'bg-[radial-gradient(circle,rgba(255,190,85,0.32),transparent_70%)]',
     badge: 'border-vice-gold/50 bg-vice-gold/15 text-vice-gold',
   },
 }
@@ -56,7 +56,7 @@ function ProjectVisualPreview({ project, index, total, compact = false }) {
       />
 
       <div
-        className={`pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full blur-3xl ${theme.orb}`}
+        className={`pointer-events-none absolute -right-14 -top-14 h-64 w-64 rounded-full ${theme.orb}`}
         aria-hidden="true"
       />
 
@@ -215,8 +215,8 @@ export default function Projects() {
               initial="enter"
               animate="center"
               exit="exit"
-              transition={{ duration: 0.3, ease: [0.22, 0.61, 0.36, 1] }}
-              className="grid min-w-0 lg:grid-cols-12"
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="grid min-w-0 will-change-transform lg:grid-cols-12"
             >
               <div className="min-w-0 lg:col-span-5">
                 <ProjectVisualPreview

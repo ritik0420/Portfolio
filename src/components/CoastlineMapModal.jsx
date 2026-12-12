@@ -29,16 +29,16 @@ export default function CoastlineMapModal() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-vice-night/90 p-4 backdrop-blur-2xl sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-vice-night/95 p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label="Interactive Portfolio Map"
         >
           <motion.div
-            initial={reduceMotion ? false : { scale: 0.96, y: 12 }}
-            animate={{ scale: 1, y: 0 }}
-            exit={{ scale: 0.97, y: 8 }}
-            transition={{ duration: 0.25 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 6 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             className="vice-glass-strong vice-ring relative flex h-full max-h-[44rem] w-full max-w-6xl flex-col overflow-hidden rounded-3xl"
           >
             {/* Map Header */}

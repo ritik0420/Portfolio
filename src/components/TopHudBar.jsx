@@ -19,7 +19,7 @@ export default function TopHudBar() {
   const track = AMBIENT_TRACKS[stationIdx]
 
   return (
-    <header className="relative z-40 shrink-0 border-b border-vice-pink/20 bg-vice-night/75 backdrop-blur-2xl">
+    <header className="relative z-40 shrink-0 border-b border-vice-pink/20 bg-vice-night/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
         {/* Left: Identity */}
         <button
